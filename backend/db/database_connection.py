@@ -1,3 +1,11 @@
+"""
+This module exposes abstractions used for database connections.
+
+Classes:
+    IDictCursor: Protocol for cursors returning dictionaries.
+    DatabaseConnection: Abstract class for database connections following PEP 249.
+"""
+
 from abc import ABC, abstractmethod
 from typing import Protocol, Any, Dict, List, Optional, Iterable, Sequence
 
