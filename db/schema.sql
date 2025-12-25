@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS medications (
   generic_name       TEXT NOT NULL,
   form               TEXT NOT NULL,
   strength           TEXT NOT NULL,
+  instructions       TEXT NOT NULL,
   prescription_required        INTEGER NOT NULL CHECK (prescription_required IN (0,1)),
   info_leaflet_url   TEXT
 );
@@ -37,7 +38,6 @@ CREATE TABLE IF NOT EXISTS medication_ingredients (
   FOREIGN KEY (ingredient_id) REFERENCES ingredients(id) ON DELETE CASCADE
 );
 
-
 -- LOCATIONS
 CREATE TABLE IF NOT EXISTS locations (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS locations (
   hours      TEXT
 );
 
--- INVENTORY (per location + med)
+-- INVENTORY
 CREATE TABLE IF NOT EXISTS inventory (
   location_id   INTEGER NOT NULL,
   medication_id INTEGER NOT NULL,
@@ -117,8 +117,6 @@ CREATE TABLE IF NOT EXISTS medication_aliases (
   FOREIGN KEY (medication_id) REFERENCES medications(id) ON DELETE CASCADE
 );
 
-
-
 -- INGREDIENT ALIASES
 CREATE TABLE IF NOT EXISTS ingredient_aliases (
   id            INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -129,7 +127,6 @@ CREATE TABLE IF NOT EXISTS ingredient_aliases (
 
   FOREIGN KEY (ingredient_id) REFERENCES ingredients(id) ON DELETE CASCADE
 );
-
 
 -- LOCATION ALIASES
 CREATE TABLE IF NOT EXISTS location_aliases (
@@ -142,26 +139,15 @@ CREATE TABLE IF NOT EXISTS location_aliases (
   FOREIGN KEY (location_id) REFERENCES locations(id) ON DELETE CASCADE
 );
 
+
 -- INDICES --
-
--- LOCATION ALIASES
-CREATE UNIQUE INDEX idx_loc_alias_unique ON location_aliases(lang, alias);
-CREATE INDEX idx_loc_alias_loc_id ON location_aliases(location_id);
-
--- MEDICATION ALIASES
-CREATE UNIQUE INDEX idx_med_alias_unique ON medication_aliases(lang, alias);
-CREATE INDEX idx_med_alias_med_id ON medication_aliases(medication_id);
-
--- INGREDIENT ALIASES
-CREATE UNIQUE INDEX idx_ing_alias_unique ON ingredient_aliases(lang, alias);
-CREATE INDEX idx_ing_alias_ing_id ON ingredient_aliases(ingredient_id);
-
--- MEDICATION INGREDIENTS
-CREATE INDEX IF NOT EXISTS idx_med_ing_ingredient ON medication_ingredients(ingredient_id);
 
 -- MEDICATIONS
 CREATE INDEX IF NOT EXISTS idx_medications_brand  ON medications(brand_name);
 CREATE INDEX IF NOT EXISTS idx_medications_generic ON medications(generic_name);
+
+-- MEDICATION INGREDIENTS
+CREATE INDEX IF NOT EXISTS idx_med_ing_ingredient ON medication_ingredients(ingredient_id);
 
 -- PRESCRIPTIONS
 CREATE INDEX IF NOT EXISTS idx_prescriptions_user ON prescriptions(user_id);
@@ -174,3 +160,16 @@ CREATE INDEX IF NOT EXISTS idx_tickets_user_status ON support_tickets(user_id, s
 -- INVENTORY RESERVATIONS
 CREATE INDEX IF NOT EXISTS idx_reservations_status_expires ON inventory_reservations(status, expires_at);
 CREATE INDEX IF NOT EXISTS idx_reservations_loc_med ON inventory_reservations(location_id, medication_id);
+
+
+-- LOCATION ALIASES
+CREATE UNIQUE INDEX idx_loc_alias_unique ON location_aliases(lang, alias);
+CREATE INDEX idx_loc_alias_loc_id ON location_aliases(location_id);
+
+-- MEDICATION ALIASES
+CREATE UNIQUE INDEX idx_med_alias_unique ON medication_aliases(lang, alias);
+CREATE INDEX idx_med_alias_med_id ON medication_aliases(medication_id);
+
+-- INGREDIENT ALIASES
+CREATE UNIQUE INDEX idx_ing_alias_unique ON ingredient_aliases(lang, alias);
+CREATE INDEX idx_ing_alias_ing_id ON ingredient_aliases(ingredient_id);
