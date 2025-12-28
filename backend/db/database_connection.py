@@ -23,32 +23,38 @@ class IDictCursor(Protocol):
         Execute a SQL query.
         """
         ...
+
     def executemany(self, sql: str, seq_of_params: Iterable[Any]) -> 'IDictCursor':
         """
         Execute a SQL query multiple times.
         """
         ...
-    
+
     def fetchone(self) -> Optional[Dict[str, Any]]:
         """
-        Fetch the next row of a query result, returning a single sequence, or None when no more data is available.
+        Fetch the next row of a query result, returning a single sequence, or None when no more
+        data is available.
         """
         ...
+
     def fetchmany(self, size: Optional[int] = None) -> List[Dict[str, Any]]:
         """
         Fetch the next set of rows of a query result, returning a list.
         """
         ...
+
     def fetchall(self) -> List[Dict[str, Any]]:
         """
         Fetch all (remaining) rows of a query result, returning them as a list.
         """
         ...
+
     def close(self) -> None:
         """
         Close the cursor.
         """
         ...
+
     def __iter__(self) -> Iterable[Dict[str, Any]]:
         """
         Return an iterator over the rows of a query result.
@@ -84,14 +90,20 @@ class DatabaseConnection(ABC):
         ...
 
     @abstractmethod
+    def begin(self, modifiers: Optional[str]=None):
+        """
+        Begin a transaction.
+        """
+        ...
+
+    @abstractmethod
     def close(self):
         """
         Close the database connection.
         """
         ...
 
-    ### Context management ###
-
+    ### Context management block. ###
     def __enter__(self):
         return self
 
