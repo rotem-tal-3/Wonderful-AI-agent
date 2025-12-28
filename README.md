@@ -13,9 +13,21 @@ Home task for Wonderful AI Agent Engineer position.
 
 ## Running the app
 
+The API Key was excluded from this repo to prevent leaks. In order to run this project, either 
+create a `cfg.json` file at the project root with the following design:
+```json
+{
+  "OPENAI_API_KEY": API_KEY,
+  "MODEL_NAME":"gpt-5"
+}
+```
+Or manually edit the code in the function `backend.server.lifespan._setup_response_provider()` 
+to not use the `cfg.json` file, instead hard code the API key there.
+
+
 #### uvicorn direct run
 
-To run the app using uvicorn, use the following command:
+To run the app using uvicorn, use the following command from the project root:
 
 ```bash
 uvicorn backend.server.main:app --reload --port 8000
@@ -23,7 +35,7 @@ uvicorn backend.server.main:app --reload --port 8000
 
 #### Docker run
 
-To run the app using docker, use the following command:
+To run the app using docker, use the following command from the project root:
 
 ```bash
 docker compose up --build
