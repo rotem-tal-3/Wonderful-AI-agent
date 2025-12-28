@@ -1,6 +1,6 @@
 # Wonderful AI Agent 
 
-Home task for Wonderful AI Agent Engineer position.
+Implementation of an AI agent representing a pharmacy chain chatbot, with tools and a mock DB used to provide accurate information for the user queries.
 
 ## Table of contents
 
