@@ -234,6 +234,11 @@ The tools are mapped to their functions in the `TOOL_FUNCS` dictionary in the `b
 
 ## Screenshots
 
+<img width="1170" height="1266" alt="flow1" src="https://github.com/user-attachments/assets/f5f72671-b2f2-466b-9192-6a7148f11846" />
+
+![flow2](https://github.com/user-attachments/assets/270ad5d8-b7d0-4673-9077-e3c6cdf37b46)
+<img width="1122" height="1268" alt="flow3" src="https://github.com/user-attachments/assets/4ac303c2-6ace-4eb6-b0ab-89302d0efd37" />
+
 ## Multi-step flows
 
 ### Flow 1 - Medication enquiry & Reservation
