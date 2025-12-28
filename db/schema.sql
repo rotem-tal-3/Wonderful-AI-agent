@@ -81,7 +81,7 @@ CREATE TABLE IF NOT EXISTS prescriptions (
 CREATE TABLE IF NOT EXISTS support_tickets (
   id          TEXT PRIMARY KEY,
   user_id     INTEGER,
-  topic       TEXT NOT NULL CHECK (topic IN ('pharmacist_callback','billing','delivery','general_question')),
+  topic       TEXT NOT NULL CHECK (topic IN ('callback','billing','delivery','question')),
   details     TEXT NOT NULL,
   status      TEXT NOT NULL CHECK (status IN ('open','in_progress','closed')),
   created_at  TEXT NOT NULL DEFAULT (datetime('now')),
