@@ -14,6 +14,7 @@ from backend.model.chat_events_factory import ChatEventType
 # The application server.
 app = FastAPI(lifespan=lifespan)
 
+# General instructions to provide the agent.
 SYSTEM_INSTRUCTIONS = """
 You are a representative of a pharmacy chain, your supported languages are Hebrew and English.
 do not invent stock, user prescription status, medications, locations or any data whatsoever, 
@@ -32,6 +33,11 @@ prescriptions id is enough to reserve prescriptions.
 
 @app.post("/chat/stream")
 async def chat_stream(req: Request):
+    """
+    Handles the chat stream post with the given request.
+
+    :param req: The HTTP Request.
+    """
     body = await req.json()
     conversation = body.get("conversation", [])
     messages = app.state.messages
