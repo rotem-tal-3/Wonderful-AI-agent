@@ -1,4 +1,4 @@
-# Wonderful AI Agent 
+# Pharmacy AI Agent 
 
 Implementation of an AI agent representing a pharmacy chain chatbot, with tools and a mock DB used to provide accurate information for the user queries.
 
