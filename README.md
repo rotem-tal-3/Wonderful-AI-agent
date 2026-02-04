@@ -62,8 +62,8 @@ graph TD
         ChatManager --"User messages + summaries"--> AIProvider[OpenAI Provider - Tool mitigation to model]
         AIProvider --"Replies and tool outputs"--> ChatManager
     end
-    AIProvider <--> OpenAI((OpenAI API))
-    SimpleAIProvider <--> OpenAI((OpenAI API))
+    AIProvider <--> ExternalAPI((External LLM API))
+    SimpleAIProvider <--> ExternalAPI((External LLM API))
     AIProvider --"Tool calls"--> ToolManager[Tool Manager - Invokes business logic]
     ToolManager --"Tool results"--> AIProvider
     subgraph "Data & Tools"
@@ -112,6 +112,11 @@ Using an underlying AsyncOpenAI, this module contains classes that encapsulate t
 
 **OpenAI Integration (`backend/model/openai/`)**:
 - *OpenAIResponseProvider* (`backend/model/openai/client.py`): Contains 2 classes: One who creates the tool calls, streaming the agent responses as deltas and exposing the tool calls, and a simpler one used for summarization, providing only full texts when the response is finished.
+
+**Gemini Integration (`backend/model/gemini/`)**:
+- *GeminiAIResponseProvider* (`backend/model/gemini/client.py`): Contains 2 classes: One who 
+  creates 
+  the tool calls, streaming the agent responses as deltas and exposing the tool calls, and a simpler one used for summarization, providing only full texts when the response is finished.
 
 #### 4. Server
 

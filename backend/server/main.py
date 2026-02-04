@@ -30,16 +30,22 @@ prescriptions id is enough to reserve prescriptions.
 """
 
 
+@app.get("/model_name")
+async def get_config():
+    return {"name": "assistant" if app.state.use_openAI else "model"}
+
+
 @app.post("/chat/stream")
 async def chat_stream(req: Request):
     body = await req.json()
     conversation = body.get("conversation", [])
     messages = app.state.messages
+    # model_name_in_messages = "assistant" if app.state.use_openAI else "model"
+    model_name_in_messages = "assistant"
 
     async def run():
         response_provider: ResponseProvider = app.state.response_provider
         try:
-
             placeholder_id = f"placeholder-{len(conversation)}"
             message_id = f"msg-{len(conversation)}"
             user_message = Message(**conversation[-1])
@@ -54,25 +60,26 @@ async def chat_stream(req: Request):
                 if event_type == ChatEventType.PLACEHOLDER:
                     replace_id = placeholder_id if first_delta else None
                     yield UI_update_event(SSEEventTypes.RENDER, placeholder_id, "message",
-                                          "assistant",
+                                          model_name_in_messages,
                                           text=event.data["content"], replace_id=replace_id)
                 elif event_type == ChatEventType.TEXT_DELTA:
                     if first_delta:
                         yield UI_update_event(SSEEventTypes.RENDER, message_id, "message",
-                                              "assistant",
+                                              model_name_in_messages,
                                               replace_id=placeholder_id, text=event.data["content"])
                         first_delta = False
                     else:
                         yield UI_update_event(SSEEventTypes.PATCH, message_id, "message",
-                                              "assistant",
+                                              model_name_in_messages,
                                               op="append_text", text=event.data["content"])
                 elif event_type == ChatEventType.TEXT_DONE:
-                    metadata = MessageMetadata(**event.data.get("metadata"))
+                    meta = event.data.get("metadata", None)
+                    metadata = MessageMetadata(**meta) if meta is not None else None
                     messages.append(Message(role=event.data.get("role"),
                                             content=event.data.get("content"), metadata=metadata))
                     if first_delta:
                         yield UI_update_event(SSEEventTypes.RENDER, message_id, "message",
-                                              "assistant",
+                                              model_name_in_messages,
                                               replace_id=placeholder_id,
                                               text=event.data.get("content"))
                         first_delta = False

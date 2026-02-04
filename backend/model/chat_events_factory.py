@@ -75,14 +75,14 @@ def chat_event_from_agent(event_type: ChatEventType, agent_output: str) -> ChatE
     return chat_event(event_type, "assistant", agent_output)
 
 
-def placeholder_event(text: str) -> ChatEvent:
+def placeholder_event(text: str, model_name="assistant") -> ChatEvent:
     """
     Generates a placeholder event with the given arguments.
 
     :param text: The text of the event.
     :return: The placeholder event.
     """
-    return chat_event(ChatEventType.PLACEHOLDER, "assistant", text)
+    return chat_event(ChatEventType.PLACEHOLDER, model_name, text)
 
 
 def error_event(code: str, error: str) -> ChatEvent:

@@ -21,7 +21,7 @@ def list_locations(_: ListLocationsRequest,
     """
     Lists all locations.
 
-    :param _: The arguments for the list locations request, currently none.
+    :param _: The arguments for the list locations request, currently no arguments may be given.
     :param conn: The database connection.
     :return: A dictionary containing the entry 'locations' with a list of locations.
     """

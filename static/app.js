@@ -8,6 +8,18 @@ const toolLogEl = document.getElementById("tool-log");
 console.log("test")
 console.log(toolLogEl)
 let conversation = [];
+let model_name = "assistant";
+
+async function initModelName() {
+    const response = await fetch('/model_name');
+    const data = await response.json();
+    model_name = data.name;
+}
+// initModelName().then(() => {
+//       console.log(model_name)
+//     }
+// );
+
 
 function addToolEntry(name, args) {
   const wrap = document.createElement("div");
@@ -149,7 +161,7 @@ async function streamOnce() {
   const decoder = new TextDecoder("utf-8");
 
   let buffer = "";
-  let lastAssistantText = ""; // capture final assistant message for conversation history
+  let lastAssistantText = "";
 
   while (true) {
     const { value, done } = await reader.read();
@@ -160,16 +172,14 @@ async function streamOnce() {
       if (msg.type === "render") {
         renderItem(msg.data);
 
-        // If backend sends full assistant text in render, capture it
-        if (msg.data?.kind === "message" && msg.data?.role === "assistant" && typeof msg.data?.text === "string") {
+        if (msg.data?.kind === "message" && msg.data?.role === model_name && typeof msg.data?.text === "string") {
           lastAssistantText = msg.data.text;
         }
       } else if (msg.type === "patch") {
         applyPatch(msg.data);
 
-        // If patch targets assistant message, keep an updated copy for history
         const div = elById.get(msg.data?.id);
-        if (div && div.className.includes("assistant")) {
+        if (div && div.className.includes(model_name)) {
           lastAssistantText = div.textContent;
         }
       } else if (msg.type === "placeholder") {
@@ -182,9 +192,8 @@ async function streamOnce() {
     });
   }
 
-  // Add assistant output into conversation so next turn has context
   if (lastAssistantText.trim()) {
-    conversation.push({ role: "assistant", content: lastAssistantText });
+    conversation.push({ role:model_name, content: lastAssistantText });
   }
 }
 

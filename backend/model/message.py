@@ -26,10 +26,18 @@ class Message:
     content: str
     metadata: Optional[MessageMetadata] = None
 
-    def to_input_dict(self):
+    def to_open_ai_input_dict(self):
         """
-        Converts the message class into a dict of the form that is expected by most LLM APIs.
+        Converts the message class into a dict of the form that is expected by OpenAI API.
 
-        :return: a dict in the input form expected by most LLM APIs.
+        :return: a dict in the input form expected by OpenAI APIs.
         """
         return {"role": self.role, "content": self.content}
+
+    def to_gemini_input_dict(self):
+        """
+        Converts the message class into a dict of the form that is expected by Gemini API.
+
+        :return: a dict in the input form expected by Gemini API.
+        """
+        return {"role": self.role, "parts": [{"text": self.content}]}
